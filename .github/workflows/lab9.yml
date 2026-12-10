@@ -53,6 +53,14 @@ jobs:
           python -m pytest -v --junitxml=lab9-test-results/junit-lab9.xml tests/test_lab9_splitting.py
           test -s lab9-test-results/junit-lab9.xml
 
+      - name: Run Lab 9 R1a MovieLens 100K experiment
+        run: |
+          mkdir -p lab9/results
+          python lab9/evaluate_splitting.py
+          test -s lab9/results/evaluation_summary.csv
+          test -s lab9/results/evaluation_results.json
+          test -s lab9/results/evaluation_report.md
+
       - name: Upload Lab 9 test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,4 +68,13 @@ jobs:
           name: lab9-test-results
           path: lab9-test-results/junit-lab9.xml
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Lab 9 evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab9-evaluation-results
+          path: lab9/results/
+          if-no-files-found: warn
           retention-days: 30
