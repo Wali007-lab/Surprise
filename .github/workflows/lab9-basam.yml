@@ -1,4 +1,4 @@
-name: Lab9 - R1a Data-Splitting Tests
+name: Lab9 - Basam R1a Data-Splitting Tests
 
 on:
   push:
@@ -78,3 +78,4 @@ jobs:
           path: lab9/results/
           if-no-files-found: warn
           retention-days: 30
+
