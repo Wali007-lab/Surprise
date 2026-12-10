@@ -1,0 +1,226 @@
+{
+  "dataset": "ml-100k",
+  "test_ratio": 0.2,
+  "random_seed": 42,
+  "configs": {
+    "SVD": {
+      "n_factors": 100,
+      "n_epochs": 20,
+      "biased": true,
+      "init_mean": 0,
+      "init_std_dev": 0.1,
+      "lr_all": 0.005,
+      "reg_all": 0.02,
+      "random_state": 42
+    },
+    "KNNBasic": {
+      "k": 40,
+      "min_k": 1,
+      "sim_options": {
+        "name": "msd",
+        "user_based": true,
+        "min_support": 1
+      },
+      "verbose": false
+    }
+  },
+  "environment": {
+    "surprise_version": "1.1.5",
+    "surprise_file": "/home/runner/work/Surprise/Surprise/surprise/__init__.py",
+    "loaded_from_repo_checkout": true,
+    "git_commit_sha": "c81e1353204bab268659c84018b21b7d1232eb52",
+    "python_version": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "joblib_version": "1.6.0"
+  },
+  "splits": {
+    "random": {
+      "split": "random",
+      "split_metadata": {
+        "strategy": "random",
+        "seed": 42,
+        "test_ratio": 0.2,
+        "train_ratings": 80000,
+        "test_ratings": 20000,
+        "expected_test_ratings": 20000
+      },
+      "trainset_stats": {
+        "n_ratings": 80000,
+        "n_users": 943,
+        "n_items": 1648,
+        "global_mean": 3.5289625
+      },
+      "testset_coverage": {
+        "total_test_ratings": 20000,
+        "warm_ratings": 19966,
+        "unseen_user_only_ratings": 0,
+        "unseen_item_only_ratings": 34,
+        "both_unseen_ratings": 0,
+        "total_unseen_entity_ratings": 34,
+        "test_unique_users": 941,
+        "test_unique_items": 1436,
+        "unseen_unique_users": 0,
+        "unseen_unique_items": 34
+      },
+      "models": {
+        "SVD": {
+          "fit_time_sec": 0.5112912569999821,
+          "test_time_sec": 0.10657556099999965,
+          "full": {
+            "n_predictions": 20000,
+            "rmse": 0.9467842717533829,
+            "mae": 0.7449676133450516,
+            "impossible_count": 0,
+            "impossible_reasons": {
+              "unknown": 0,
+              "not_enough_neighbors": 0,
+              "other": 0
+            },
+            "rank_rmse": 1,
+            "rank_mae": 1
+          },
+          "warm": {
+            "n_predictions": 19966,
+            "rmse": 0.9469721530146202,
+            "mae": 0.7451316279261818,
+            "impossible_count": 0,
+            "impossible_reasons": {
+              "unknown": 0,
+              "not_enough_neighbors": 0,
+              "other": 0
+            },
+            "rank_rmse": 1,
+            "rank_mae": 1
+          }
+        },
+        "KNNBasic": {
+          "fit_time_sec": 0.15000322399998822,
+          "test_time_sec": 1.6344517850000102,
+          "full": {
+            "n_predictions": 20000,
+            "rmse": 0.9895820988156027,
+            "mae": 0.7800666963982258,
+            "impossible_count": 34,
+            "impossible_reasons": {
+              "unknown": 34,
+              "not_enough_neighbors": 0,
+              "other": 0
+            },
+            "rank_rmse": 2,
+            "rank_mae": 2
+          },
+          "warm": {
+            "n_predictions": 19966,
+            "rmse": 0.9887994966610865,
+            "mae": 0.7795100046561412,
+            "impossible_count": 0,
+            "impossible_reasons": {
+              "unknown": 0,
+              "not_enough_neighbors": 0,
+              "other": 0
+            },
+            "rank_rmse": 2,
+            "rank_mae": 2
+          }
+        }
+      }
+    },
+    "chronological": {
+      "split": "chronological",
+      "split_metadata": {
+        "strategy": "chronological_global",
+        "test_ratio": 0.2,
+        "train_ratings": 80000,
+        "test_ratings": 20000,
+        "train_min_timestamp": 874724710,
+        "train_max_timestamp": 889237269,
+        "test_min_timestamp": 889237269,
+        "test_max_timestamp": 893286638,
+        "cutoff_timestamp": 889237269,
+        "boundary_tie_count": 3
+      },
+      "trainset_stats": {
+        "n_ratings": 80000,
+        "n_users": 751,
+        "n_items": 1616,
+        "global_mean": 3.51765
+      },
+      "testset_coverage": {
+        "total_test_ratings": 20000,
+        "warm_ratings": 2863,
+        "unseen_user_only_ratings": 16935,
+        "unseen_item_only_ratings": 89,
+        "both_unseen_ratings": 113,
+        "total_unseen_entity_ratings": 17137,
+        "test_unique_users": 301,
+        "test_unique_items": 1448,
+        "unseen_unique_users": 192,
+        "unseen_unique_items": 66
+      },
+      "models": {
+        "SVD": {
+          "fit_time_sec": 0.42926397299999053,
+          "test_time_sec": 0.09126985200003901,
+          "full": {
+            "n_predictions": 20000,
+            "rmse": 1.0293280361317017,
+            "mae": 0.8209618522041746,
+            "impossible_count": 0,
+            "impossible_reasons": {
+              "unknown": 0,
+              "not_enough_neighbors": 0,
+              "other": 0
+            },
+            "rank_rmse": 1,
+            "rank_mae": 1
+          },
+          "warm": {
+            "n_predictions": 2863,
+            "rmse": 0.9967970910118393,
+            "mae": 0.788057855388969,
+            "impossible_count": 0,
+            "impossible_reasons": {
+              "unknown": 0,
+              "not_enough_neighbors": 0,
+              "other": 0
+            },
+            "rank_rmse": 1,
+            "rank_mae": 1
+          }
+        },
+        "KNNBasic": {
+          "fit_time_sec": 0.13933682300000783,
+          "test_time_sec": 0.2557737839999845,
+          "full": {
+            "n_predictions": 20000,
+            "rmse": 1.1012148636645118,
+            "mae": 0.9245306342493732,
+            "impossible_count": 17138,
+            "impossible_reasons": {
+              "unknown": 17137,
+              "not_enough_neighbors": 1,
+              "other": 0
+            },
+            "rank_rmse": 2,
+            "rank_mae": 2
+          },
+          "warm": {
+            "n_predictions": 2863,
+            "rmse": 1.0039479017669561,
+            "mae": 0.796781081029502,
+            "impossible_count": 1,
+            "impossible_reasons": {
+              "unknown": 0,
+              "not_enough_neighbors": 1,
+              "other": 0
+            },
+            "rank_rmse": 2,
+            "rank_mae": 2
+          }
+        }
+      }
+    }
+  }
+}
