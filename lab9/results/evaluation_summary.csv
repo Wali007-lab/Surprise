@@ -1,0 +1,9 @@
+split,subset,algorithm,n_train_ratings,n_train_users,n_train_items,n_test_ratings,warm_ratings,unseen_user_only_ratings,unseen_item_only_ratings,both_unseen_ratings,rmse,mae,rank_rmse,rank_mae,impossible_count,impossible_unknown_count,impossible_neighbors_count,fit_time_sec,test_time_sec
+random,full,SVD,80000,943,1648,20000,19966,0,34,0,0.946784,0.744968,1,1,0,0,0,0.511291,0.106576
+random,full,KNNBasic,80000,943,1648,20000,19966,0,34,0,0.989582,0.780067,2,2,34,34,0,0.150003,1.634452
+random,warm,SVD,80000,943,1648,19966,19966,0,34,0,0.946972,0.745132,1,1,0,0,0,0.511291,0.106576
+random,warm,KNNBasic,80000,943,1648,19966,19966,0,34,0,0.988799,0.779510,2,2,0,0,0,0.150003,1.634452
+chronological,full,SVD,80000,751,1616,20000,2863,16935,89,113,1.029328,0.820962,1,1,0,0,0,0.429264,0.091270
+chronological,full,KNNBasic,80000,751,1616,20000,2863,16935,89,113,1.101215,0.924531,2,2,17138,17137,1,0.139337,0.255774
+chronological,warm,SVD,80000,751,1616,2863,2863,16935,89,113,0.996797,0.788058,1,1,0,0,0,0.429264,0.091270
+chronological,warm,KNNBasic,80000,751,1616,2863,2863,16935,89,113,1.003948,0.796781,2,2,1,0,1,0.139337,0.255774
